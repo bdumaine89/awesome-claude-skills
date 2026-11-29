@@ -1,29 +1,20 @@
 <title>Blue Line Training</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: rink-board app — sticky nav strip, single column of "boards" (panels) on ice; red line = action, blue line = info */
 :root{
-  --ice:#EEF3F7; --board:#FFFFFF; --ink:#0F1E2E; --muted:#5A6B7D; --line:#D5DEE7;
-  --red:#C62A36; --red-ink:#FFFFFF; --blue:#1F5FA8; --blue-soft:#E1EBF6;
-  --go:#17704A; --warn:#8A5A12; --stop:#C62A36; --chip:#F3F6F9;
-  --chip2:#E2E9F0; --red-btn:#C62A36; --blue-ink:#FFFFFF; --go-ink:#FFFFFF; --field:#7A8C9E;
-  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --ice:#060A13; --board:#0D1524; --ink:#E6F0FF; --muted:#8A9CB9; --line:#1C2A42;
+  --red:#FF3B5C; --red-ink:#FFFFFF; --blue:#22D3EE; --blue-soft:#0C2833;
+  --go:#3EE6A8; --warn:#FFB547; --stop:#FF4D6D; --chip:#111B2D;
+  --chip2:#1A2740; --red-btn:#E11D48; --blue-ink:#031018; --go-ink:#031018; --field:#2E4466;
+  --violet:#8B7CF6;
+  --f-display:"Chakra Petch","Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --r:10px;
+  --r:14px; color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --ice:#0B1520; --board:#132232; --ink:#E6EEF5; --muted:#91A3B5; --line:#24384C;
-  --red:#E5484D; --red-ink:#FFFFFF; --blue:#6AA6EC; --blue-soft:#17304A;
-  --go:#3DBE85; --warn:#E0A43B; --stop:#F06A6E; --chip:#1A2C3F; color-scheme:dark;
-  --chip2:#22384D; --red-btn:#CF3A42; --blue-ink:#0B1520; --go-ink:#0B1520; --field:#5A7591}}
-:root[data-theme="dark"]{
-  --ice:#0B1520; --board:#132232; --ink:#E6EEF5; --muted:#91A3B5; --line:#24384C;
-  --red:#E5484D; --red-ink:#FFFFFF; --blue:#6AA6EC; --blue-soft:#17304A;
-  --go:#3DBE85; --warn:#E0A43B; --stop:#F06A6E; --chip:#1A2C3F; color-scheme:dark;
-  --chip2:#22384D; --red-btn:#CF3A42; --blue-ink:#0B1520; --go-ink:#0B1520; --field:#5A7591}
 *{box-sizing:border-box}
 body{background:var(--ice);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;margin:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--board)}
@@ -162,6 +153,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .fig .fx-head{fill:var(--ink)}.fig .fx-prop{fill:var(--red)}.fig .fx-cable{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}
 .fig .fx-ground{stroke:var(--line);stroke-width:2}.fig .fx-env{fill:var(--line)}.fig .fx-envl{fill:none;stroke:var(--line);stroke-width:3}
 .plfig{display:flex;justify-content:center}
+.pl-launch{min-height:58px;font-size:20px;letter-spacing:.12em;width:100%}
 .recov{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:10px;background:var(--chip);border-left:4px solid var(--line)}
 .recov.go{border-left-color:var(--go)}.recov.warn{border-left-color:var(--warn)}.recov.stop{border-left-color:var(--stop)}
 .extools .fig{order:-1}
@@ -174,6 +166,62 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 #pilot .pl-done{font-size:22px;padding:18px;width:100%}
 #pilot .ring{display:grid;place-items:center;position:relative}
 #pilot .ring b{position:absolute;font-family:var(--f-mono);font-size:44px;font-weight:600}
+
+/* ===== HUD theme layer ===== */
+body{background:radial-gradient(1100px 600px at 85% -10%,rgba(34,211,238,.13),transparent 60%),radial-gradient(800px 520px at -15% 35%,rgba(255,59,92,.09),transparent 60%),radial-gradient(900px 600px at 50% 120%,rgba(139,124,246,.10),transparent 60%),var(--ice);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(34,211,238,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+.wrap,header.top{position:relative;z-index:1}
+header.top{background:rgba(6,10,19,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(34,211,238,.25)}
+body::before{background:rgba(6,10,19,.9)}
+.brand h1{letter-spacing:.08em}.brand h1 span{color:var(--red);text-shadow:0 0 18px rgba(255,59,92,.55)}
+nav.tabs a{font-size:13px;letter-spacing:.06em;padding-left:6px;padding-right:6px}nav.tabs a[aria-current="page"]{color:var(--blue);border-bottom-color:var(--blue);text-shadow:0 0 12px rgba(34,211,238,.6)}
+.panel,.hero,.ringc,.stat,.ss,.trip,.pv{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 40%),var(--board);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 30px -18px rgba(0,0,0,.8)}
+.hero{border-color:rgba(34,211,238,.25);background-image:linear-gradient(135deg,rgba(34,211,238,.10),transparent 55%)}
+h2,h3,.pl-ex,button,.btn,.eyebrow,nav.tabs a,.pill,.stamp{font-family:var(--f-display)}
+.eyebrow{color:var(--blue);opacity:.85;letter-spacing:.16em}
+button,.btn{border-radius:10px;border-color:var(--line);background:var(--chip);transition:transform .08s,box-shadow .2s}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(135deg,#FF4D6D,#E11D48);border-color:transparent;box-shadow:0 0 0 1px rgba(255,59,92,.45),0 10px 26px -10px rgba(255,59,92,.75)}
+button.blue{background:linear-gradient(135deg,#22D3EE,#0EA5E9);color:var(--blue-ink);border-color:transparent;box-shadow:0 0 0 1px rgba(34,211,238,.4),0 10px 26px -10px rgba(34,211,238,.7)}
+button.seg[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink);border-color:var(--blue);box-shadow:0 0 16px -4px rgba(34,211,238,.8)}
+.bar{background:var(--chip2)}.bar i{background:linear-gradient(90deg,var(--blue),var(--violet));box-shadow:0 0 10px rgba(34,211,238,.6)}
+.gfill,.glow{filter:drop-shadow(0 0 6px currentColor)}
+.gauge .gfill{color:var(--blue)}
+.chk{border-color:var(--field);background:var(--chip);border-radius:10px}.chk:checked{background:var(--go);border-color:var(--go);box-shadow:0 0 14px -2px rgba(62,230,168,.7)}
+.setrow{background:var(--chip)}.setrow.sd{background:linear-gradient(90deg,rgba(62,230,168,.16),rgba(62,230,168,.04))}
+.load{background:var(--blue-soft);color:var(--blue)}
+.fig{background:radial-gradient(circle at 50% 40%,rgba(34,211,238,.10),transparent 70%),#09111F;border:1px solid var(--line)}
+.fig .fx-limb,.fig .fx-torso{stroke:#D8F6FF}.fig .fx-head{fill:#D8F6FF}.fig .fx-prop{fill:var(--red);filter:drop-shadow(0 0 3px rgba(255,59,92,.9))}
+.roadbar{background:linear-gradient(135deg,rgba(34,211,238,.9),rgba(139,124,246,.9))}
+.roadbar.soon{background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(139,124,246,.14));border:1px solid rgba(34,211,238,.3);color:var(--ink)}
+.banner{border-color:rgba(255,181,71,.5);background:rgba(255,181,71,.06)}
+input,select,textarea{background:#0A1220;border-color:var(--field)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(34,211,238,.18);outline:none}
+/* ===== Workout mode ===== */
+#pilot{background:radial-gradient(900px 500px at 50% -10%,rgba(34,211,238,.16),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(255,59,92,.10),transparent 60%),var(--ice)}
+#pilot .pl{gap:12px}
+#pilot .pl-ex{font-weight:700;letter-spacing:.02em;text-shadow:0 0 24px rgba(34,211,238,.25)}
+.hud-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.segbar{display:flex;gap:3px}.segbar i{flex:1;height:5px;border-radius:3px;background:var(--chip2)}.segbar i.d{background:var(--blue);box-shadow:0 0 6px rgba(34,211,238,.7)}.segbar i.c{background:var(--red);box-shadow:0 0 8px rgba(255,59,92,.9)}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--field)}.dots i.d{background:var(--go);border-color:var(--go)}.dots i.c{border-color:var(--red);box-shadow:0 0 10px rgba(255,59,92,.8)}
+.brief{display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:12px;align-items:end;padding:12px;border-radius:var(--r);background:var(--chip);border:1px solid var(--line)}
+@media (max-width:480px){.brief{grid-template-columns:1fr}}
+.brief-t{display:flex;flex-direction:column;gap:6px}
+.mission{display:flex;flex-direction:column;gap:8px}
+.mrow{display:grid;grid-template-columns:42px 1fr;gap:8px;align-items:start;padding:8px;border-radius:12px;background:var(--board);border:1px solid var(--line)}
+.mrow>b{font-family:var(--f-display);color:var(--red);font-size:20px;text-align:center;padding-top:10px}.mrow>b:first-child{font-size:15px}
+.mi{display:flex;align-items:center;gap:10px;padding:4px 0}.mi span{display:flex;flex-direction:column;font-weight:600;line-height:1.2;min-width:0}.mi em{font-style:normal;font-weight:400;font-size:13px;color:var(--muted);font-family:var(--f-mono)}
+.steppers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.stp{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}.stp>span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-family:var(--f-display)}
+.stp>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.stp b{font-family:var(--f-mono);font-size:clamp(14px,4.2vw,19px);white-space:nowrap;text-align:center;flex:1}.stp .seg{min-width:46px;font-size:22px;padding:4px 0;flex:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kpis div{display:flex;flex-direction:column;align-items:center;padding:12px 4px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}.kpis b{font-family:var(--f-mono);font-size:24px;color:var(--blue)}.kpis span{font-size:12px;color:var(--muted)}
+.nextcard{flex-direction:row;align-items:center}
+#pilot .pl-done{min-height:60px;font-size:20px;letter-spacing:.1em}
+#pilot .ring b{font-size:54px;text-shadow:0 0 20px rgba(34,211,238,.6)}
+#pilot .stamp{align-self:flex-start;margin-top:6px}
+@media (max-width:430px){.steppers{grid-template-columns:1fr}}
+.startsoon{text-align:center;padding:18px;border-radius:var(--r);border:1px solid rgba(255,59,92,.35);background:linear-gradient(135deg,rgba(255,59,92,.14),rgba(139,124,246,.10))}
+.startsoon b{display:block;font-family:var(--f-display);font-size:26px;letter-spacing:.06em}
 </style>
 
 <header class="top"><div class="in">
@@ -787,12 +835,14 @@ function vToday(){
   ${(()=>{const any=Object.values(S.logs).some(L=>L.ex&&Object.values(L.ex).some(x=>x&&(x.done||(x.sets||[]).some(q=>q&&q.done))));if(any||curWeek()<2)return "";const dow=(parseD(today()).getDay()+6)%7,mon=dow===0?today():addDays(today(),7-dow);
     return `<div class="roadbar soon"><b>No sessions logged since the program started on ${esc(fmtD(S.settings.start))}</b><span>Restart at Week 1 on ${esc(fmtD(mon))} instead of jumping into Week ${curWeek()}. Block 1 is where the tendons and patterns get built.</span><div class="row" style="margin-top:6px"><button class="seg primary" data-act="restart" data-date="${mon}">Restart ${esc(fmtD(mon))}</button><button class="seg ghost" data-act="restart" data-date="${today()}">Restart today</button></div></div>`})()}
   ${lowStreak()>=3&&S.settings.autoReg!==false&&!isDeload(ns.w)?`<div class="roadbar" style="background:var(--warn);color:var(--go-ink)"><b>Recovery under 50% three days running</b><span>Your body is asking for the deload now, not at week ${BLOCKS[blockOf(ns.w)].w[1]}.</span><div class="row" style="margin-top:6px"><button class="seg" data-act="deloadnow" data-w="${ns.w}">Make this week the deload</button></div></div>`:""}
+  ${today()<S.settings.start?`<div class="startsoon"><div class="eyebrow">Countdown</div><b>Day 1 launches ${esc(fmtD(S.settings.start))}</b><span class="small muted">Tonight: 7+ hours of sleep, 40 g protein before bed, and set out your shoes and water bottle. Tomorrow: enter your Athlytic %, then tap Launch workout.</span></div>`:""}
   <section class="hero">
     <div class="hero-g">${arcGauge(R&&R.score,RB.cls)}<div class="eyebrow" style="text-align:center">Readiness${R&&R.src?" · "+esc(R.src):""}</div></div>
     <div class="hero-t"><div class="eyebrow">${esc(fmtD(t))} · Week ${ns.w}/16 · ${esc(BLOCKS[blockOf(ns.w)].n)}${isDeload(ns.w)?" · Deload":""}</div>
       <h2>${red?"Recovery day":ns.d===5?"Week done · optional recovery":"Day "+ns.d+" · "+esc(p.n)}</h2>
       <p class="muted" style="margin:0">${esc(RB.advice)}</p>
-      <div class="row"><button class="primary" data-act="open" data-w="${ns.w}" data-d="${sd}">${pr.done?"Resume":"Start session"}</button>${sd!==5&&!pr.done?`<button data-act="express-start" data-w="${ns.w}" data-d="${sd}">Express 15</button>`:""}<button class="blue" data-act="p-start" data-w="${ns.w}" data-d="${sd}">${S.tts?"Voice coach":"Guided mode"}</button>${locToggle()}</div>
+      <button class="primary pl-launch" data-act="p-start" data-w="${ns.w}" data-d="${sd}">${pr.done?"Resume workout":"Launch workout"} ▸</button>
+      <div class="row"><button data-act="open" data-w="${ns.w}" data-d="${sd}">Checklist view</button>${sd!==5&&!pr.done?`<button data-act="express-start" data-w="${ns.w}" data-d="${sd}">Express 15</button>`:""}${locToggle()}</div>
       <label class="f" style="flex-direction:row;align-items:center;gap:8px">Athlytic recovery % <input id="recToday" type="number" min="0" max="100" inputmode="numeric" style="width:84px" value="${D.recovery??""}" data-act="recovery" data-date="${t}"></label></div>
   </section>
   <section class="rings">
@@ -1082,28 +1132,30 @@ document.addEventListener("change",ev=>{
     const LIM={deficit:[0,1000,"Deficit is calories below maintenance: 0–1,000 (500 is about 1 lb a week). To eat a set number, lower or raise the deficit instead."],protein:[100,260],fat:[40,150],age:[16,90],goalLb:[120,260],startLb:[120,300],neat:[1.1,2.0],hotelMax:[10,150],heightCm:[140,210]};
     if(LIM[ds.k]&&(v<LIM[ds.k][0]||v>LIM[ds.k][1])){toast(LIM[ds.k][2]||("Use a value from "+LIM[ds.k][0]+" to "+LIM[ds.k][1]+"."));el.value=S.settings[ds.k];return}
     save("settings/profile",{...S.settings,[ds.k]:v});setTimeout(render,0)}
-  else if(a==="recovery"||a==="dayfield"){const d=ds.date||today();const D={...dayDoc(d)};const f=a==="recovery"?"recovery":ds.f;const v=parseFloat(el.value);if(isNaN(v))delete D[f];else D[f]=f==="recovery"?clamp(Math.round(v),0,100):v;saveDay(d,D);setTimeout(render,0)}
+  else if(a==="recovery"||a==="dayfield"){const d=ds.date||today();const D={...dayDoc(d)};const f=a==="recovery"?"recovery":ds.f;const v=parseFloat(el.value);if(isNaN(v))delete D[f];else D[f]=f==="recovery"?clamp(Math.round(v),0,100):v;saveDay(d,D);setTimeout(()=>{render();if(S.pilot){_ct=null;buildSteps(S.pilot);renderPilot()}},0)}
 });
 $("#fileImport").addEventListener("change",e=>{const f=e.target.files[0];if(f)importFile(f);e.target.value=""});
 $("#filePhoto").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const blob=await compressImage(f);S.draftMeal={...(S.draftMeal||{}),photo:blob,photoName:f.name};toast("Photo attached. Add a note if you like, then Estimate.");render()});
 window.addEventListener("hashchange",()=>{window.scrollTo(0,0);render()});
 
-/* ================= PILOT · voice-guided session ================= */
+/* ================= WORKOUT MODE · pre-flight → sets → rest → debrief ================= */
 const restSec=s=>{s=String(s||"");if(/full/i.test(s))return 90;const m=s.match(/(\d+)\s*(min|s)/);return m?(m[2]==="min"?+m[1]*60:+m[1]):0};
+const timeSecs=r=>{r=String(r||"");let m=r.match(/(\d+)\s*min/);if(m)return +m[1]*60;m=r.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*s\b/);return m?+m[1]:0};
 const sayReps=r=>{const s=String(r||"").replace(/ \/ /g,", ").replace(/×(\d+)/g,"$1 reps").replace(/–/g," to ").replace(/×/g,"by").replace(/\/(?=[a-z])/g," per ").replace(/(\d) ?s\b/g,"$1 seconds").replace(/\bmin\b/g,"minutes").replace(/\bm\b/g,"meters").replace(/@ ?HR/g,"at heart rate");return /^[\d.]+( to [\d.]+)?$/.test(s)?s+" reps":s};
 const sayLoad=(lb,u)=>fmtLoad(lb,u).replace("lb ×2","pound dumbbells").replace("lb DB","pound dumbbell").replace("lb stack","on the stack").replace("lb plates","pounds of plates").replace("lb ball","pound ball").replace(/\blb\b/,"pounds");
 function say(text){const P=S.pilot;if(!S.tts||!P||P.mute)return;S.tts.speak(text,{rate:1.08}).catch(e=>{if(e.code==="not_granted"){S.tts=null;renderPilot()}})}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-function buildPilot(w,d){
-  const L=S.logs[logKey(w,d)]||{},loc=L.loc||defLoc(),RB=readinessBand(readiness(today())),trim=false;
+const BUDGET=30*60;
+function buildSteps(P){
+  const {w,d}=P,L=S.logs[logKey(w,d)]||{},loc=P.loc;
   const groups=[];sessionItems(w,d).forEach(it=>{let g=groups.find(x=>x.ss===it.ss);if(!g)groups.push(g={ss:it.ss,its:[]});g.its.push(it)});
-  const done=id=>L.ex&&L.ex[id]&&L.ex[id].done;
-  const P={w,d,loc,trim,i:0,phase:"work",steps:[],load:{},sg:{},rpe:{},t0:Date.now(),mute:false,wake:null};
-  groups.forEach(g=>{const n=it=>{const s=rx(w,d,it).sets;return trim&&g.ss!=="W"&&s>1?s-1:s};const rounds=Math.max(...g.its.map(n)),rest=restSec(rx(w,d,g.its[0]).rest)||60;
-    g.its.forEach(it=>{const sg=suggest(w,d,it,loc);P.sg[it.id]=sg;P.load[it.id]=(L.ex&&L.ex[it.id]&&L.ex[it.id].load)||sg.lb;});
-    for(let r=1;r<=rounds;r++){const here=g.its.filter(it=>r<=n(it)&&!done(it.id));here.forEach((it,k)=>P.steps.push({it,r,n:n(it),rest:g.ss==="W"?0:k===here.length-1?rest:0}))}});
-  return P;
+  const setDone=(id,r)=>{const x=L.ex&&L.ex[id];return x&&(x.sets&&x.sets[r-1]?x.sets[r-1].done:(r===1&&x.done&&!x.sets))};
+  P.steps=[];P.sg={};P.load={};P.reps={};
+  groups.forEach(g=>{const n=it=>rx(w,d,it).sets;const rounds=Math.max(...g.its.map(n)),rest=restSec(rx(w,d,g.its[0]).rest)||60;
+    g.its.forEach(it=>{const sg=suggest(w,d,it,loc);P.sg[it.id]=sg;P.load[it.id]=(L.ex&&L.ex[it.id]&&L.ex[it.id].load)||sg.lb;const t=String(rx(w,d,it).reps).match(/\d+/);P.reps[it.id]=t?+t[0]:null});
+    for(let r=1;r<=rounds;r++){const here=g.its.filter(it=>r<=n(it)&&!setDone(it.id,r));here.forEach((it,k)=>P.steps.push({it,r,n:n(it),ss:g.ss,rest:g.ss==="W"?0:k===here.length-1?rest:0}))}});
 }
+function estMinutes(P){let s=0;P.steps.forEach(st=>{const R=rx(P.w,P.d,st.it);s+=st.it.role==="warm"?300:(timeSecs(R.reps)||40)+st.rest+15});return Math.round(s/60)}
 function stepLine(st,short){
   const P=S.pilot,e=EX[st.it.id],R=rx(P.w,P.d,st.it),lb=P.load[st.it.id],u=P.sg[st.it.id].u,nm=P.loc==="hotel"?e.h:e.n;
   let s=(st.it.slot?st.it.slot.split("").join(" ")+". ":"")+nm+". ";if(st.n>1)s+="Set "+st.r+" of "+st.n+". ";
@@ -1113,62 +1165,109 @@ function stepLine(st,short){
   if(!short&&st.r===1&&P.sg[st.it.id].cap)s+=" Hotel cap, so slow the lowering to 4 seconds.";
   return s;
 }
-async function startPilot(w,d){
-  S.pilot=buildPilot(w,d);const P=S.pilot;if(!P.steps.length){S.pilot=null;toast("This session is already done.");return}
-  try{if(navigator.wakeLock)P.wake=await navigator.wakeLock.request("screen")}catch(e){}
-  const p=dayPlan(w,d);say(`Week ${w}, ${d===5?p.n:"day "+d+", "+p.n}. ${P.loc==="hotel"?"Hotel version. ":""}${(()=>{const T=tierFor(w,d);return T&&T.key!=="green"?"Recovery is "+T.score+", "+T.label+". "+T.note.replace(/RPE/g,"R P E").replace(/−/g,"minus ").replace(/\+/g,"plus ")+" ":""})()}${P.steps.length} sets. First up: ${stepLine(P.steps[0])}`);
+function startPilot(w,d){
+  const L=S.logs[logKey(w,d)]||{};
+  S.pilot={w,d,loc:L.loc||defLoc(),i:0,phase:"check",steps:[],t0:null,mute:false,wake:null,rpe:{},prs:0,timer:null};
+  buildSteps(S.pilot);if(!S.pilot.steps.length){S.pilot=null;toast("This session is already done.");return}
   renderPilot();
 }
-function logPilotItem(it){
-  const P=S.pilot,L=sessLog(P.w,P.d),x=L.ex[it.id]=L.ex[it.id]||{};L.loc=P.loc;
-  if(it.role==="warm")x.done=true;else{const n=rx(P.w,P.d,it).sets;x.sets=x.sets||[];for(let k=0;k<n;k++){const q=x.sets[k]=x.sets[k]||{};if(!q.done){q.done=true;if(P.load[it.id])q.load=P.load[it.id]}}x.sets.length=n;syncEx(x)}
-  if(P.load[it.id]&&x.load==null)x.load=P.load[it.id];if(P.rpe[it.id])x.rpe=P.rpe[it.id];afterTick(P.w,P.d,L);save("log/"+logKey(P.w,P.d),L);
-  if(x.load&&typeof checkPR==="function")checkPR(P.w,P.d,it.id,L);
+async function launchPilot(){
+  const P=S.pilot;const L=sessLog(P.w,P.d);L.loc=P.loc;if(!L.startedAt)L.startedAt=new Date().toISOString();save("log/"+logKey(P.w,P.d),L);
+  buildSteps(P);P.phase="work";P.t0=Date.now();P.i=0;
+  try{if(navigator.wakeLock)P.wake=await navigator.wakeLock.request("screen")}catch(e){}
+  const p=dayPlan(P.w,P.d),T=tierFor(P.w,P.d);
+  say(`Week ${P.w}, ${P.d===5?p.n:"day "+P.d+", "+p.n}. ${P.loc==="hotel"?"Hotel version. ":""}${T&&T.key!=="green"?"Recovery "+T.score+", "+T.label+". ":""}${P.steps.length} sets, about ${estMinutes(P)} minutes. First up: ${stepLine(P.steps[0])}`);
+  renderPilot();
+}
+function logPilotSet(st){
+  const P=S.pilot,L=sessLog(P.w,P.d),x=L.ex[st.it.id]=L.ex[st.it.id]||{};L.loc=P.loc;
+  if(st.it.role==="warm"){x.done=true}
+  else{const n=rx(P.w,P.d,st.it).sets;x.sets=x.sets||[];for(let k=0;k<n;k++)x.sets[k]=x.sets[k]||{};x.sets.length=n;
+    const q=x.sets[st.r-1];q.done=true;const u=P.sg[st.it.id].u;if(P.load[st.it.id]&&!["bw","time"].includes(u))q.load=P.load[st.it.id];if(P.reps[st.it.id]!=null&&u!=="time")q.reps=P.reps[st.it.id];
+    if(st.r===st.n&&P.rpe[st.it.id])x.rpe=P.rpe[st.it.id];syncEx(x)}
+  afterTick(P.w,P.d,L);save("log/"+logKey(P.w,P.d),L);
+  if(x.load&&typeof checkPR==="function"&&st.r===st.n){const before=document.querySelector("#toast").textContent;checkPR(P.w,P.d,st.it.id,L);if(/^PR/.test(document.querySelector("#toast").textContent)&&document.querySelector("#toast").textContent!==before)P.prs++}
 }
 function endPilot(){const P=S.pilot;if(P&&P.wake)P.wake.release().catch(()=>{});if(S.tts)try{S.tts.stop()}catch(e){}S.pilot=null;renderPilot();render()}
 function pilotAct(a,ds){
   if(a==="p-start"){startPilot(+ds.w,+ds.d);return}
   const P=S.pilot;if(!P)return;const st=P.steps[P.i];
-  if(a==="p-end"){if(P.phase!=="done"&&P.i>0&&!P.confirmEnd){P.confirmEnd=true;renderPilot();setTimeout(()=>{if(S.pilot===P){P.confirmEnd=false;renderPilot()}},3000);return}endPilot();return}
-  if(a==="p-mute"){P.mute=!P.mute;if(P.mute&&S.tts)try{S.tts.stop()}catch(e){}}
+  if(a==="p-end"){if(P.phase!=="done"&&P.phase!=="check"&&P.i>0&&!P.confirmEnd){P.confirmEnd=true;renderPilot();setTimeout(()=>{if(S.pilot===P){P.confirmEnd=false;renderPilot()}},3000);return}endPilot();return}
+  if(a==="p-loc"){P.loc=ds.v;buildSteps(P)}
+  else if(a==="p-express"){const L=sessLog(P.w,P.d);L.express=!L.express;save("log/"+logKey(P.w,P.d),L);buildSteps(P)}
+  else if(a==="p-launch"){launchPilot();return}
+  else if(a==="p-mute"){P.mute=!P.mute;if(P.mute&&S.tts)try{S.tts.stop()}catch(e){}}
   else if(a==="p-say"){say(stepLine(st))}
   else if(a==="p-rpe"){P.rpe[st.it.id]=+ds.v}
   else if(a==="p-load"){const e=EX[st.it.id],inc=P.loc==="hotel"?(e.hinc||5):(e.inc||5);P.load[st.it.id]=Math.max(0,(P.load[st.it.id]||0)+inc*(+ds.n))}
+  else if(a==="p-reps"){P.reps[st.it.id]=Math.max(0,(P.reps[st.it.id]||0)+(+ds.n))}
+  else if(a==="p-timer"){const sec=timeSecs(rx(P.w,P.d,st.it).reps);if(sec){P.timer={end:Date.now()+sec*1000,total:sec,left:sec};buzz(30)}}
   else if(a==="p-skip"&&P.phase==="rest"){P.phase="work";say(stepLine(st))}
-  else if(a==="p-back"&&P.i>0){P.i--;P.phase="work";say(stepLine(P.steps[P.i],true))}
+  else if(a==="p-more"&&P.phase==="rest"){P.restEnd+=15000;P.restTotal+=15}
+  else if(a==="p-back"&&P.i>0){P.i--;P.phase="work";P.timer=null;say(stepLine(P.steps[P.i],true))}
+  else if(a==="p-protein"){const t=today(),D={...dayDoc(t)};D.meals=[...(D.meals||[]),{id:uid(),t:new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),name:"Post-workout protein shake",kcal:220,p:40,c:8,f:3,src:"quick"}];saveDay(t,D);P.shake=true;toast("Shake logged · 40 g protein")}
   else if(a==="p-done"&&P.phase==="work"){
-    if(st.r===st.n)logPilotItem(st.it);P.i++;buzz(40);
-    if(P.i>=P.steps.length){P.phase="done";const min=Math.round((Date.now()-P.t0)/60000);say(`Session complete. ${min} minutes. Everything's logged. Get your protein in within the next hour.`);if(P.wake)P.wake.release().catch(()=>{})}
+    logPilotSet(st);P.i++;P.timer=null;buzz(40);
+    if(P.i>=P.steps.length){P.phase="done";P.t1=Date.now();const min=Math.round((P.t1-P.t0)/60000);say(`Session complete. ${min} minutes. Everything's logged. Get 40 grams of protein in within the next hour.`);if(P.wake)P.wake.release().catch(()=>{})}
     else if(st.rest>0){P.phase="rest";P.restTotal=st.rest;P.restEnd=Date.now()+st.rest*1000;P.left=st.rest;say(`Rest ${st.rest>=60&&st.rest%60===0?st.rest/60+" minute"+(st.rest>60?"s":""):st.rest+" seconds"}. Next: ${stepLine(P.steps[P.i],true)}`)}
     else say(stepLine(P.steps[P.i]));
   }
   renderPilot();
 }
-setInterval(()=>{const P=S.pilot;if(!P)return;const el=$("#plClock");if(el){const s=Math.floor((Date.now()-P.t0)/1000);el.textContent=pad(Math.floor(s/60))+":"+pad(s%60)}
+setInterval(()=>{const P=S.pilot;if(!P||!P.t0)return;const el=$("#plClock");if(el){const s=Math.floor((Date.now()-P.t0)/1000);el.textContent=pad(Math.floor(s/60))+":"+pad(s%60)}
+  if(P.timer&&P.phase==="work"){const left=Math.max(0,Math.ceil((P.timer.end-Date.now())/1000));if(left!==P.timer.left){P.timer.left=left;if(left===0){buzz([200,100,200]);say("Time.")}const t=$("#plTimer");if(t)t.textContent=left+" s"}}
   if(P.phase!=="rest")return;const left=Math.max(0,Math.ceil((P.restEnd-Date.now())/1000));if(left===P.left)return;P.left=left;
   if(left===10&&P.restTotal>=30)say("Ten seconds.");
   if(left===0){P.phase="work";buzz([200,100,200]);say("Go. "+stepLine(P.steps[P.i],true))}
   renderPilot()},250);
+function paceInfo(P){const el=(Date.now()-P.t0)/1000,frac=P.steps.length?P.i/P.steps.length:0,exp=el/Math.max(1,estMinutes(P)*60);const diff=Math.round((exp-frac)*estMinutes(P));
+  return diff>1?{cls:"warn",t:`${diff} min behind`}:diff<-1?{cls:"go",t:`${-diff} min ahead`}:{cls:"go",t:"On pace"}}
+function sessionStats(P){const L=S.logs[logKey(P.w,P.d)]||{};let sets=0,vol=0;for(const id in (L.ex||{})){const x=L.ex[id],e=EX[id];if(!e)continue;const u=unitInfo(e,P.loc==="hotel");(x.sets||[]).forEach(q=>{if(q&&q.done){sets++;if(q.load&&q.reps&&!["bw","time"].includes(u))vol+=q.load*q.reps*(u==="db2"?2:1)}})}return {sets,vol}}
 function renderPilot(){
   const el=$("#pilot"),P=S.pilot;if(!P){el.hidden=true;el.innerHTML="";document.body.style.overflow="";return}el.hidden=false;document.body.style.overflow="hidden";
-  const top=`<div class="row between"><span class="eyebrow">W${P.w} · ${P.d===5?"Recovery":"Day "+P.d} · ${P.loc==="hotel"?"Hotel":"Gym"} · <span class="mono" id="plClock">00:00</span></span><div class="row">${S.tts?`<button class="seg" data-act="p-mute" aria-pressed="${P.mute}">${P.mute?"Muted":"Voice on"}</button>`:""}<button class="seg ghost" data-act="p-end">${P.confirmEnd?"Tap again to end":"End"}</button></div></div>
-   <div class="bar"><i style="width:${Math.round(P.i/P.steps.length*100)}%"></i></div>`;
-  if(P.phase==="done"){el.innerHTML=`<div class="pl">${top}<span class="stamp">Session logged</span><div class="pl-ex">Nice work.</div><p class="muted" style="margin:0">${Math.round((Date.now()-P.t0)/60000)} min. Loads and RPEs went into your log, so next session's suggestions already adjusted.</p><button class="primary pl-done" data-act="p-end">Close</button></div>`;return}
-  const st=P.steps[P.i],e=EX[st.it.id],R=rx(P.w,P.d,st.it),sg=P.sg[st.it.id],lb=P.load[st.it.id],nm=P.loc==="hotel"?e.h:e.n,nx=P.steps[P.i+1];
-  const loadUI=!["time","bw"].includes(sg.u)&&st.it.role!=="warm"?`<div class="row"><button class="seg" data-act="p-load" data-n="-1" aria-label="Less weight">−</button><span class="pl-big">${esc(fmtLoad(lb,sg.u))}</span><button class="seg" data-act="p-load" data-n="1" aria-label="More weight">+</button></div>`:"";
-  if(P.phase==="rest"){const C=2*Math.PI*70,frac=P.left/P.restTotal;
-    el.innerHTML=`<div class="pl">${top}<div class="eyebrow">Rest</div><div class="ring"><svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="70" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="85" cy="85" r="70" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}" transform="rotate(-90 85 85)"/></svg><b>${P.left}</b></div>
-     <div class="panel"><div class="eyebrow">Up next · ${st.it.slot||"Prep"}${st.n>1?" · set "+st.r+"/"+st.n:""}</div><h3>${esc(nm)}</h3><div class="row muted">${esc(R.reps)}${lb&&!["time","bw"].includes(sg.u)?" · "+esc(fmtLoad(lb,sg.u)):""}</div></div>
-     <div class="row"><button class="primary pl-done" data-act="p-skip">Skip rest</button></div></div>`;return}
-  const lastSet=st.r===st.n&&st.it.role!=="warm"&&!["time"].includes(sg.u);
+  const p=dayPlan(P.w,P.d),B=BLOCKS[blockOf(P.w)];
+  const top=`<div class="hud-top"><span class="eyebrow">W${P.w} · ${P.d===5?"Recovery":"D"+P.d} · ${P.loc==="hotel"?"Hotel":"Gym"}${P.t0?` · <span class="mono" id="plClock">00:00</span> / 30:00`:""}</span><div class="row">${S.tts&&P.phase!=="check"?`<button class="seg" data-act="p-mute" aria-pressed="${P.mute}">${P.mute?"Muted":"Voice"}</button>`:""}<button class="seg ghost" data-act="p-end">${P.confirmEnd?"Tap again to end":P.phase==="check"?"Close":"End"}</button></div></div>
+   ${P.phase!=="check"?`<div class="segbar">${P.steps.map((s,k)=>`<i class="${k<P.i?"d":k===P.i?"c":""}"></i>`).join("")}</div>`:""}`;
+  if(P.phase==="check"){
+    const R=readiness(today()),T=tierFor(P.w,P.d),D=dayDoc(today()),L=S.logs[logKey(P.w,P.d)]||{};const groups={};sessionItems(P.w,P.d).forEach(it=>{(groups[it.ss]=groups[it.ss]||[]).push(it)});
+    el.innerHTML=`<div class="pl">${top}
+     <div class="eyebrow">Pre-flight · Block ${blockOf(P.w)+1} ${esc(B.n)}${isDeload(P.w)?" · Deload":""}</div>
+     <div class="pl-ex">${P.d===5?esc(p.n):"Day "+P.d+" · "+esc(p.n)}</div>
+     <div class="brief">
+       <label class="f">Athlytic recovery % today<input type="number" inputmode="numeric" min="0" max="100" data-act="recovery" data-date="${today()}" value="${D.recovery??""}" placeholder="e.g. 62"></label>
+       <div class="brief-t"><span class="pill ${T?T.cls:""}">${T?esc(T.label)+" · "+T.score:"No reading"}</span><span class="small muted">${T?esc(T.note):"Enter it so the loads adjust to how you recovered."}</span></div>
+     </div>
+     <div class="row" role="group" aria-label="Location"><button class="seg" data-act="p-loc" data-v="gym" aria-pressed="${P.loc==="gym"}">Work gym</button><button class="seg" data-act="p-loc" data-v="hotel" aria-pressed="${P.loc==="hotel"}">Hotel</button>${P.d!==5?`<button class="seg" data-act="p-express" aria-pressed="${!!L.express}">Express 15</button>`:""}</div>
+     <div class="mission">${Object.entries(groups).map(([g,its])=>`<div class="mrow"><b>${g==="W"?"PREP":g}</b><div>${its.map(it=>{const e=EX[it.id],r=rx(P.w,P.d,it),sg=suggest(P.w,P.d,it,P.loc);return `<div class="mi">${figure(it.id,P.loc==="hotel",44)}<span>${esc(P.loc==="hotel"?e.h:e.n)}<em>${it.role==="warm"?esc(r.reps):r.sets+" × "+esc(r.reps)}${sg.text?" · "+esc(sg.text):""}</em></span></div>`}).join("")}</div></div>`).join("")}</div>
+     <div class="row between small muted"><span>${P.steps.length} sets · about ${estMinutes(P)} min</span><span>Water · towel · Watch on "Traditional Strength"</span></div>
+     <button class="primary pl-done" data-act="p-launch">Launch session</button></div>`;return}
+  if(P.phase==="done"){const s=sessionStats(P),min=Math.round(((P.t1||Date.now())-P.t0)/60000),ns=nextSession(),np=dayPlan(ns.w,ns.d);
+    el.innerHTML=`<div class="pl">${top}<span class="stamp">Session logged</span><div class="pl-ex">Debrief</div>
+     <div class="kpis"><div><b>${min}</b><span>minutes</span></div><div><b>${s.sets}</b><span>sets</span></div><div><b>${s.vol?Math.round(s.vol).toLocaleString():"—"}</b><span>lb moved</span></div><div><b>${P.prs}</b><span>PRs</span></div></div>
+     <p class="muted" style="margin:0">Loads, reps and RPE are logged, so next session's numbers have already adjusted. ${min>32?"You ran long: use Express 15 on tight days.":"Right on the 30-minute budget."}</p>
+     ${P.shake?`<div class="pill go">Protein logged</div>`:`<button class="blue pl-done" data-act="p-protein">Log post-workout shake · 40 g protein</button>`}
+     <div class="panel"><div class="eyebrow">Next up</div><b>${ns.d===5?"Recovery":"Day "+ns.d+" · "+esc(np.n)}</b></div>
+     <button class="primary pl-done" data-act="p-end">Close</button></div>`;return}
+  const st=P.steps[P.i],e=EX[st.it.id],R=rx(P.w,P.d,st.it),sg=P.sg[st.it.id],lb=P.load[st.it.id],nm=P.loc==="hotel"?e.h:e.n,nx=P.steps[P.i+1],pace=paceInfo(P);
+  if(P.phase==="rest"){const C=2*Math.PI*80,frac=P.left/P.restTotal;
+    el.innerHTML=`<div class="pl">${top}<div class="row between"><span class="eyebrow">Recover</span><span class="pill ${pace.cls}">${pace.t}</span></div>
+     <div class="ring"><svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--chip2)" stroke-width="10"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}" transform="rotate(-90 100 100)" class="glow"/></svg><b>${P.left}</b></div>
+     <div class="panel nextcard">${figure(st.it.id,P.loc==="hotel",64)}<div><div class="eyebrow">Up next · ${st.it.slot||"Prep"}${st.n>1?" · set "+st.r+"/"+st.n:""}</div><h3>${esc(nm)}</h3><div class="muted small">${esc(R.reps)}${lb&&!["time","bw"].includes(sg.u)?" · "+esc(fmtLoad(lb,sg.u)):""}</div></div></div>
+     <div class="row"><button class="ghost" data-act="p-more">+15 s</button><button class="primary pl-done" data-act="p-skip" style="flex:1">Skip rest</button></div></div>`;return}
+  const showLoad=!["time","bw"].includes(sg.u)&&st.it.role!=="warm",showReps=sg.u!=="time"&&st.it.role!=="warm",tsec=timeSecs(R.reps),lastSet=st.r===st.n&&st.it.role!=="warm"&&sg.u!=="time";
   el.innerHTML=`<div class="pl">${top}
-   <div class="eyebrow">${st.it.slot?st.it.slot+" · ":""}${st.it.role==="warm"?"Prep":"Set "+st.r+" of "+st.n}${P.trim?" · yellow day: cap RPE 7":""}</div>
-   <div class="pl-ex">${esc(nm)}</div><div class="plfig">${figure(st.it.id,P.loc==="hotel",170)}</div>
+   <div class="row between"><span class="eyebrow">${st.it.slot?st.it.slot+" · ":""}${st.it.role==="warm"?"Prep":"Set "+st.r+" of "+st.n}</span><span class="pill ${pace.cls}">${pace.t}</span></div>
+   <div class="pl-ex">${esc(nm)}</div>
+   <div class="dots">${st.n>1?Array.from({length:st.n},(_,k)=>`<i class="${k<st.r-1?"d":k===st.r-1?"c":""}"></i>`).join(""):""}</div>
+   <div class="plfig">${figure(st.it.id,P.loc==="hotel",150)}</div>
    <div class="row"><span class="pl-big">${esc(R.reps)}</span>${R.rpe&&R.rpe!=="—"?`<span class="pill blue">RPE ${esc(R.rpe)}</span>`:""}</div>
-   ${loadUI}${sg.cap?`<div class="cue" style="border-color:var(--warn)">${esc(sg.cap)}</div>`:""}<div class="cue">${esc(e.cue)}</div><a class="demo" href="${demoURL(nm)}" target="_blank" rel="noopener" style="align-self:flex-start">▶ Watch demo</a>
-   ${lastSet?`<div class="row" role="group" aria-label="How hard was this exercise (RPE)"><span class="small muted">Last set · RPE</span>${[6,7,8,9,10].map(v=>`<button class="seg" data-act="p-rpe" data-v="${v}" aria-pressed="${P.rpe[st.it.id]===v}">${v}</button>`).join("")}</div>`:""}
+   ${showLoad||showReps?`<div class="steppers">${showLoad?`<div class="stp"><span>Load</span><div><button class="seg" data-act="p-load" data-n="-1" aria-label="Less weight">−</button><b>${esc(fmtLoad(lb,sg.u))}</b><button class="seg" data-act="p-load" data-n="1" aria-label="More weight">+</button></div></div>`:""}${showReps?`<div class="stp"><span>Reps done</span><div><button class="seg" data-act="p-reps" data-n="-1" aria-label="Fewer reps">−</button><b>${P.reps[st.it.id]??"—"}</b><button class="seg" data-act="p-reps" data-n="1" aria-label="More reps">+</button></div></div>`:""}</div>`:""}
+   ${tsec&&st.it.role!=="warm"||tsec>60?`<div class="row"><button data-act="p-timer">${P.timer?`<span id="plTimer">${P.timer.left} s</span>`:`Start ${tsec>=60?Math.round(tsec/60)+" min":tsec+" s"} timer`}</button></div>`:""}
+   ${sg.cap?`<div class="cue" style="border-color:var(--warn)">${esc(sg.cap)}</div>`:""}<details class="cue"><summary>Coaching cue</summary>${esc(e.cue)}</details>
+   ${lastSet?`<div class="row" role="group" aria-label="How hard was the last set (RPE)"><span class="small muted">Last set · RPE</span>${[6,7,8,9,10].map(v=>`<button class="seg" data-act="p-rpe" data-v="${v}" aria-pressed="${P.rpe[st.it.id]===v}">${v}</button>`).join("")}</div>`:""}
    <button class="primary pl-done" data-act="p-done">${st.it.role==="warm"?"Warm-up done":"Set done"}</button>
-   <div class="row between"><button class="ghost" data-act="p-back" ${P.i?"":"disabled"}>‹ Back</button>${S.tts?`<button class="ghost" data-act="p-say">Repeat</button>`:""}<span class="small muted">${nx?"Next: "+esc(P.loc==="hotel"?EX[nx.it.id].h:EX[nx.it.id].n):"Last one"}</span></div></div>`;
+   <div class="row between"><button class="ghost" data-act="p-back" ${P.i?"":"disabled"}>‹ Back</button><a class="demo" href="${demoURL(nm)}" target="_blank" rel="noopener">▶ Demo</a>${S.tts?`<button class="ghost" data-act="p-say">Repeat</button>`:""}</div>
+   <div class="small muted">${nx?"Next: "+esc(P.loc==="hotel"?EX[nx.it.id].h:EX[nx.it.id].n):"Last one"}</div></div>`;
 }
 
 /* ================= BOOT ================= */
