@@ -1005,14 +1005,13 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
     const { L, H } = dimsFor();
     // floor + rails
     let floorMat = mat(0x3a3d43, { roughness:.95 });
-    // ROOM WALLS traced from the HBI FFE04 aerial plan (wall lines only, unit labels ignored).
-    // Scale from the drawing's own dimension strings (~2.8 px per inch on the screenshot), so every number is ±15%.
-    //  - left wall tight behind the stationary unit, with a door to the jersey room just past the handle ends
+    // ROOM WALLS measured off HBI FFE04 sheet 10 (scope plan), scaled by the 216-21/32" run on sheet 26 (~±3").
+    //  - left wall ~9" behind the stationary unit, with a 42" door to the jersey room 16-58" past the handle ends
     //  - back wall ~9" behind the ends without handles
-    //  - right wall ~6" past the end of the run; it stops ~27" past the handle ends, leaving an opening
+    //  - right wall ~5" past the end of the run; it stops ~28" past the handle ends, leaving an opening
     //  - front wall is far off and angled: ~95" from the handles on the left, ~127" on the right, continuing past the opening
     const WT = 5;
-    const ROOM = { x0: -TOTAL/2 - 2 - WT, xr: TOTAL/2 + 6 + WT, z0: -L/2 - 9 - WT, zRend: L/2 + 27, zFL: L/2 + 95, zFR: L/2 + 127, xEnd: TOTAL/2 + 6 + WT + 110 };
+    const ROOM = { x0: -TOTAL/2 - 9 - WT, xr: TOTAL/2 + 5 + WT, z0: -L/2 - 9 - WT, zRend: L/2 + 28, zFL: L/2 + 94, zFR: L/2 + 124, xEnd: TOTAL/2 + 5 + WT + 110 };
     const slopeF = (ROOM.zFR - ROOM.zFL) / (ROOM.xr - ROOM.x0), frontZ = x => ROOM.zFL + slopeF*(x - ROOM.x0);
     { const sh = new THREE.Shape(), P = [[ROOM.x0,ROOM.z0],[ROOM.xr,ROOM.z0],[ROOM.xr,ROOM.zRend],[ROOM.xEnd,ROOM.zRend],[ROOM.xEnd,frontZ(ROOM.xEnd)],[ROOM.x0,ROOM.zFL]];
       P.forEach(([x,z],k) => k ? sh.lineTo(x,-z) : sh.moveTo(x,-z));
@@ -1030,9 +1029,9 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
       const wx = ROOM.x0 + WT/2, xrw = ROOM.xr - WT/2, zb = ROOM.z0 + WT/2;
       // back wall
       full(ROOM.xr - ROOM.x0, WT, (ROOM.x0+ROOM.xr)/2, zb, 'z');
-      // left wall with the jersey-room door, as on the blueprint: ~38" opening starting ~20" past the handle ends,
+      // left wall with the jersey-room door, as on the blueprint: 42" opening 16-58" past the handle ends,
       // hinged on the corner-column side, swinging 90 degrees into the jersey room
-      const d0 = L/2 + 20, d1 = L/2 + 58;
+      const d0 = L/2 + 16, d1 = L/2 + 58;
       full(WT, d0 - ROOM.z0, wx, (ROOM.z0 + d0)/2, 'x');
       full(WT, ROOM.zFL - d1, wx, (d1 + ROOM.zFL)/2, 'x');
       box(root, WT, WALL_H - 84, 36, wallC, wx, 84 + (WALL_H-84)/2, (d0+d1)/2, { roughness:.92 });
@@ -1050,7 +1049,7 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
         const sp = labelSprite('Door to jersey room'); sp.position.set(hx - 30, 96, (d0 + d1)/2); root.add(sp); labels.push(sp);
       }
       // column at the left/front corner
-      box(root, 28, WALL_H, 28, 0xcfccc4, ROOM.x0 + 14, WALL_H/2, ROOM.zFL - 6, { roughness:.9 });
+      box(root, 30, WALL_H, 30, 0xcfccc4, ROOM.x0 + WT/2, WALL_H/2, L/2 + 83, { roughness:.9 });
       // right wall, stopping short of the front wall (opening to the corridor)
       full(WT, ROOM.zRend - ROOM.z0, xrw, (ROOM.z0 + ROOM.zRend)/2, 'x');
       // front wall: far off and angled, drawn low (cut-away) so the camera views stay open
