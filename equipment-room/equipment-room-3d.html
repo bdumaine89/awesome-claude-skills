@@ -122,7 +122,7 @@ label.btn:hover{border-color:#4a505b}
         <button data-sec="4">4 sections</button>
         <button data-sec="5">5 sections</button>
       </div>
-      <p class="hint">HBI's plan view shows 5 sections per carriage. The player walls stay at 12 cubbies each (4 across x 3 high), so the cubbies get wider on a longer wall.</p>
+      <p class="hint">HBI sheet 26/29: 5 sections of 42" shelving per carriage (216" long), 90-1/2" tall. The player walls stay at 12 cubbies each (4 across x 3 high).</p>
       <div class="dims" id="dims"></div>
     </section>
     <section>
@@ -154,28 +154,28 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
 <script>
 (() => {
   // ---- constants (1 unit = 1 inch) ----
-  const AISLE = 42.7, FACE_D = 24, T = 1, BASE = 4;
+  const AISLE = 42.72, T = 1, BASE = 4, UNIT_GAP = 0.7;   // HBI sheet 26: 42-23/32" aisle, 216-21/32" overall
+  let FACE_D = 24;   // set per face while building: half a mobile carriage, or a stationary unit's full depth
   const WALL_A = [7,10,11,16,17,18,19,22,27,28,29,37];
   const WALL_B = [43,44,47,55,65,71,72,76,78,86,92,94];
-  // west to east: stationary unit against the left wall, then four mobile carriages (per the HBI plan view)
+  // west to east, per HBI FFE04 sheet 26 (Mobile System 1): stationary 18-5/8", mobiles 36-5/8", 48-5/8", 48-5/8", stationary 18-5/8"
   const UNITS = [
-    { name:'Stationary', depth:24, mobile:false, faces:{ east:{kind:'apparel', label:'STATIONARY · APPAREL CUBBIES'} } },
-    { name:'Mobile 1', depth:48, mobile:true, faces:{ west:{kind:'helmets', label:'M1 WEST · HELMET STOCK'}, east:{kind:'gloves', label:'M1 EAST · GLOVE STOCK', color:0xb3202b} } },
-    { name:'Mobile 2', depth:48, mobile:true, faces:{ west:{kind:'pants', label:'M2 WEST · PANTS STOCK'}, east:{kind:'goalie', label:'M2 EAST · GOALIE STATION', color:0x2a2d33} } },
-    { name:'Mobile 3', depth:48, mobile:true, faces:{ west:{kind:'stock', label:'M3 WEST · PROTECTIVE + MISC', color:0x7a818d}, east:{kind:'cubbies', label:'M3 EAST · CUBBY WALL A', numbers:WALL_A} } },
-    { name:'Mobile 4', depth:48, mobile:true, faces:{ west:{kind:'cubbies', label:'M4 WEST · CUBBY WALL B', numbers:WALL_B}, east:{kind:'drawers', label:'M4 EAST · DRAWER BANK'} } },
+    { name:'Stationary L', depth:18.625, mobile:false, faces:{ east:{kind:'apparel', label:'STATIONARY L · APPAREL CUBBIES'} } },
+    { name:'Mobile 1', depth:36.625, mobile:true, faces:{ west:{kind:'helmets', label:'M1 WEST · HELMET STOCK'}, east:{kind:'gloves', label:'M1 EAST · GLOVE STOCK', color:0xb3202b} } },
+    { name:'Mobile 2', depth:48.625, mobile:true, faces:{ west:{kind:'pants', label:'M2 WEST · PANTS STOCK'}, east:{kind:'goalie', label:'M2 EAST · GOALIE STATION', color:0x2a2d33} } },
+    { name:'Mobile 3', depth:48.625, mobile:true, faces:{ west:{kind:'stockDrawers', label:'M3 WEST · PROTECTIVE + MISC', color:0x7a818d}, east:{kind:'cubbies', label:'M3 EAST · CUBBY WALL A', numbers:WALL_A} } },
+    { name:'Stationary R', depth:18.625, mobile:false, faces:{ west:{kind:'cubbies', label:'STATIONARY R · CUBBY WALL B', numbers:WALL_B} } },
   ];
   const GAPS = [
     { key:1, label:'A1 · Apparel', note:'Aisle 1 open: stationary apparel cubbies (jackets, pants, hoodies, fleece, 1/4 zips, polos, hats) and Mobile 1 helmet stock.' },
     { key:2, label:'A2', note:'Aisle 2 open: glove stock and pants stock.' },
-    { key:3, label:'A3 · Goalies', note:'Aisle 3 open: goalie station for #1 and #32 (72" wide, 84" high), plus protective + misc across the aisle.' },
+    { key:3, label:'A3 · Goalies + Drawers', note:'Aisle 3 open: goalie station for #1 and #32, and across the aisle the drawer bank beside the protective + misc stock.' },
     { key:4, label:'A4 · Cubbies', note:'Aisle 4 open: all 24 player cubbies, 12 per wall. Every other aisle is closed while this one is open.' },
-    { key:5, label:'Drawers', note:'All carriages pushed toward the stationary unit. The drawer bank on Mobile 4 is the only face you can reach.' },
   ];
   const SUM_DEPTH = UNITS.reduce((s,u)=>s+u.depth,0);
-  const TOTAL = SUM_DEPTH + AISLE;
+  const TOTAL = SUM_DEPTH + AISLE + (UNITS.length-1)*UNIT_GAP;   // 216.66", matches HBI
 
-  const state = { openDrawers:new Set(), photos:true, shutterOpen:false, gap:4, sections:5, cw:22, ch:26,
+  const state = { openDrawers:new Set(), photos:true, shutterOpen:false, gap:4, sections:5, cw:42, ch:27.5,
     helmet:{w:11,h:9}, glove:{w:11,h:6}, skate:{w:14,h:6} };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -306,8 +306,8 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
     const H = BASE + T + 3*(state.ch+T);
     return { L, H };
   };
-  const unitX = (i, gap) => { let x=0; for(let j=0;j<i;j++) x+=UNITS[j].depth; if(i>=gap) x+=AISLE; return x - TOTAL/2; };
-  const aisleCenter = (gap) => { let x=0; for(let j=0;j<gap;j++) x+=UNITS[j].depth; return x + AISLE/2 - TOTAL/2; };
+  const unitX = (i, gap) => { let x=0; for(let j=0;j<i;j++) x+=UNITS[j].depth + UNIT_GAP; if(i>=gap) x+=AISLE; return x - TOTAL/2; };
+  const aisleCenter = (gap) => { let x=0; for(let j=0;j<gap;j++) x+=UNITS[j].depth + UNIT_GAP; return x + AISLE/2 - TOTAL/2; };
 
   // ---- building ----
   let root = null, unitGroups = [], fitResult = null; const shutters = []; const SHUTTER_OPEN = 0.03;
@@ -519,6 +519,17 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
       const top = new THREE.Mesh(new THREE.PlaneGeometry(lastW - 1.0, 6.6), new THREE.MeshStandardMaterial({ map:foldTopTex(hex, kind), roughness:.95 }));
       top.rotation.x = -Math.PI/2; top.rotation.z = -lastRot; top.position.set(lastX, topY + 0.02, z); dg.add(top);
     }
+  }
+  // one wall split in two: protective + misc stock on 2 HBI sections, the drawer bank on the other 3
+  function subFace(f, L, xFrom, len, over, fn){
+    const g = new THREE.Group(); g.position.x = -L/2 + xFrom + len/2; f.add(g);
+    const saved = { sections:state.sections, cw:state.cw }; Object.assign(state, over);
+    try{ fn(g, len); } finally { Object.assign(state, saved); }
+  }
+  function buildStockDrawers(f, face, L, H, seed){
+    const sec = state.cw + T, nS = Math.max(1, state.sections - 3), ls = nS*sec + T, ld = L - ls + T;
+    subFace(f, L, 0, ls, { sections:nS }, (g, len)=> buildStock(g, face, len, H, seed));
+    subFace(f, L, ls - T, ld, { sections:5, cw:(ld - 6*T)/5 }, (g, len)=> buildDrawers(g, { label:'M3 WEST · DRAWER BANK' }, len, H));
   }
   function buildDrawers(f, face, L, H){
     const black = 0x0e0f11, front = 0x060607, alu = { metalness:.75, roughness:.32 };
@@ -1075,7 +1086,9 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
       for(const side of ['west','east']){
         const face = u.faces[side]; if(!face) continue;
         const f = faceFrame(g, side, u.depth); const nl = labels.length;
-        if(face.kind==='stock') buildStock(f, face, L, H, (i+1)*97 + (side==='east'?13:0));
+        FACE_D = u.mobile ? u.depth/2 - 0.3 : u.depth - 0.6;
+        if(face.kind==='stockDrawers') buildStockDrawers(f, face, L, H, (i+1)*97 + (side==='east'?13:0));
+        else if(face.kind==='stock') buildStock(f, face, L, H, (i+1)*97 + (side==='east'?13:0));
         else if(face.kind==='drawers') buildDrawers(f, face, L, H);
         else if(face.kind==='goalie') buildGoalie(f, face, L, H);
         else if(face.kind==='apparel') buildApparel(f, face, L, H);
@@ -1239,7 +1252,7 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
 
   function setShutter(open){
     state.shutterOpen = open;
-    if(open && state.gap !== 5) openGap(5);
+    if(open && state.gap !== 3) openGap(3);
     const b = document.getElementById('shutterBtn');
     b.textContent = open ? 'Close roll-top' : 'Open roll-top'; b.setAttribute('aria-pressed', String(open));
   }
