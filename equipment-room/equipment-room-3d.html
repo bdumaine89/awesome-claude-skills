@@ -164,13 +164,15 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
     { name:'Mobile 1', depth:36.625, mobile:true, faces:{ west:{kind:'helmets', label:'M1 WEST · HELMET STOCK'}, east:{kind:'gloves', label:'M1 EAST · GLOVE STOCK', color:0xb3202b} } },
     { name:'Mobile 2', depth:48.625, mobile:true, faces:{ west:{kind:'pants', label:'M2 WEST · PANTS STOCK'}, east:{kind:'goalie', label:'M2 EAST · GOALIE STATION', color:0x2a2d33} } },
     { name:'Mobile 3', depth:48.625, mobile:true, faces:{ west:{kind:'stockDrawers', label:'M3 WEST · PROTECTIVE + MISC', color:0x7a818d}, east:{kind:'cubbies', label:'M3 EAST · CUBBY WALL A', numbers:WALL_A} } },
-    { name:'Stationary R', depth:18.625, mobile:false, faces:{ west:{kind:'cubbies', label:'STATIONARY R · CUBBY WALL B', numbers:WALL_B} } },
+    // far right: HBI draws it stationary; here it's a single-sided MOBILE carriage (same 18-5/8" depth, so the footprint doesn't change) - needs HBI sign-off
+    { name:'Mobile 4', depth:18.625, mobile:true, faces:{ west:{kind:'cubbies', label:'M4 WEST · CUBBY WALL B', numbers:WALL_B} } },
   ];
   const GAPS = [
     { key:1, label:'A1 · Apparel', note:'Aisle 1 open: stationary apparel cubbies (jackets, pants, hoodies, fleece, 1/4 zips, polos, hats) and Mobile 1 helmet stock.' },
     { key:2, label:'A2', note:'Aisle 2 open: glove stock and pants stock.' },
     { key:3, label:'A3 · Goalies + Drawers', note:'Aisle 3 open: goalie station for #1 and #32, and across the aisle the drawer bank beside the protective + misc stock.' },
     { key:4, label:'A4 · Cubbies', note:'Aisle 4 open: all 24 player cubbies, 12 per wall. Every other aisle is closed while this one is open.' },
+    { key:5, label:'Wall side', note:'Everything cranked left: the aisle opens against the right wall. Mobile 4 has no shelving on its back, so there is nothing to reach here - this only shows that it moves.' },
   ];
   const SUM_DEPTH = UNITS.reduce((s,u)=>s+u.depth,0);
   const TOTAL = SUM_DEPTH + AISLE + (UNITS.length-1)*UNIT_GAP;   // 216.66", matches HBI
@@ -1077,7 +1079,7 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
       box(g, u.depth, BASE, L, 0x23262b, u.depth/2, BASE/2, 0);
       box(g, u.depth, 0.8, L+0.6, 0xb7bcc3, u.depth/2, H+0.4, 0);
       // spine / back panel
-      if(u.mobile) box(g, 0.6, H-BASE, L, 0xa9aeb5, u.depth/2, BASE+(H-BASE)/2, 0);
+      if(u.faces.west && u.faces.east) box(g, 0.6, H-BASE, L, 0xa9aeb5, u.depth/2, BASE+(H-BASE)/2, 0);
       else box(g, 0.6, H-BASE, L, 0xa9aeb5, u.faces.west ? u.depth-0.3 : 0.3, BASE+(H-BASE)/2, 0);
       // branded end panels
       const front = new THREE.Mesh(new THREE.PlaneGeometry(u.depth, H), endMaterial(i, u, H, false)); front.position.set(u.depth/2, H/2, L/2+0.35); g.add(front);
@@ -1086,7 +1088,7 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
       for(const side of ['west','east']){
         const face = u.faces[side]; if(!face) continue;
         const f = faceFrame(g, side, u.depth); const nl = labels.length;
-        FACE_D = u.mobile ? u.depth/2 - 0.3 : u.depth - 0.6;
+        FACE_D = (u.faces.west && u.faces.east) ? u.depth/2 - 0.3 : u.depth - 0.6;
         if(face.kind==='stockDrawers') buildStockDrawers(f, face, L, H, (i+1)*97 + (side==='east'?13:0));
         else if(face.kind==='stock') buildStock(f, face, L, H, (i+1)*97 + (side==='east'?13:0));
         else if(face.kind==='drawers') buildDrawers(f, face, L, H);
