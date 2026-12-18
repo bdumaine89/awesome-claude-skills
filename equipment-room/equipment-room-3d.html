@@ -117,6 +117,14 @@ label.btn:hover{border-color:#4a505b}
       <p class="hint">Drag to orbit, scroll or pinch to zoom, right-drag or two-finger drag to pan.</p>
     </section>
     <section>
+      <h2>Far-right unit</h2>
+      <div class="seg" id="rightUnit">
+        <button data-right="stationary">Stationary (HBI)</button>
+        <button data-right="mobile">Mobile (option)</button>
+      </div>
+      <p class="hint" id="rightHint"></p>
+    </section>
+    <section>
       <h2>Cubby wall length</h2>
       <div class="seg" id="sections">
         <button data-sec="4">4 sections</button>
@@ -129,7 +137,7 @@ label.btn:hover{border-color:#4a505b}
       <h2>Fit check · inches</h2>
       <div class="fit">
         <span></span><span class="hd">Width</span><span class="hd">Height</span>
-        <label for="cw">Section clear</label><input id="cw" type="number" step="0.5" min="10" max="48" value="22"><input id="ch" type="number" step="0.5" min="10" max="40" value="26">
+        <label for="cw">Section clear</label><input id="cw" type="number" step="0.5" min="10" max="48" value="42"><input id="ch" type="number" step="0.5" min="10" max="40" value="27.5">
         <label for="hw">Helmet box</label><input id="hw" type="number" step="0.5" min="1" max="30" value="11"><input id="hh" type="number" step="0.5" min="1" max="20" value="9">
         <label for="gw">Glove pair</label><input id="gw" type="number" step="0.5" min="1" max="30" value="11"><input id="gh" type="number" step="0.5" min="1" max="20" value="6">
         <label for="sw">Skate box</label><input id="sw" type="number" step="0.5" min="1" max="30" value="14"><input id="sh" type="number" step="0.5" min="1" max="20" value="6">
@@ -164,8 +172,8 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
     { name:'Mobile 1', depth:36.625, mobile:true, faces:{ west:{kind:'helmets', label:'M1 WEST · HELMET STOCK'}, east:{kind:'gloves', label:'M1 EAST · GLOVE STOCK', color:0xb3202b} } },
     { name:'Mobile 2', depth:48.625, mobile:true, faces:{ west:{kind:'pants', label:'M2 WEST · PANTS STOCK'}, east:{kind:'goalie', label:'M2 EAST · GOALIE STATION', color:0x2a2d33} } },
     { name:'Mobile 3', depth:48.625, mobile:true, faces:{ west:{kind:'stockDrawers', label:'M3 WEST · PROTECTIVE + MISC', color:0x7a818d}, east:{kind:'cubbies', label:'M3 EAST · CUBBY WALL A', numbers:WALL_A} } },
-    // far right: HBI draws it stationary; here it's a single-sided MOBILE carriage (same 18-5/8" depth, so the footprint doesn't change) - needs HBI sign-off
-    { name:'Mobile 4', depth:18.625, mobile:true, faces:{ west:{kind:'cubbies', label:'M4 WEST · CUBBY WALL B', numbers:WALL_B} } },
+    // far right: HBI draws it stationary; the 'Mobile (option)' toggle makes it a single-sided mobile carriage (same 18-5/8" depth, same footprint)
+    { name:'Stationary R', depth:18.625, mobile:false, faces:{ west:{kind:'cubbies', label:'STATIONARY R · CUBBY WALL B', numbers:WALL_B} } },
   ];
   const GAPS = [
     { key:1, label:'A1 · Apparel', note:'Aisle 1 open: stationary apparel cubbies (jackets, pants, hoodies, fleece, 1/4 zips, polos, hats) and Mobile 1 helmet stock.' },
@@ -1198,6 +1206,24 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
   // ---- UI wiring ----
   const aisles = document.getElementById('aisles');
   GAPS.forEach(g=>{ const b=document.createElement('button'); b.textContent=g.label; b.dataset.gap=g.key; b.addEventListener('click',()=>openGap(g.key)); aisles.appendChild(b); });
+  // far-right unit option: HBI's stationary unit vs a single-sided mobile carriage
+  const RIGHT_HINT = {
+    stationary: 'As HBI drew it (sheet 26): 18-5/8" stationary unit holding cubby wall B.',
+    mobile: 'Option to raise with HBI: the same 18-5/8" unit on a mobile carriage with its own handle. Same footprint. Adds a "Wall side" aisle against the right wall, but its back has no shelving, so it only adds cost unless something shallow goes there.'
+  };
+  function setRightUnit(mode){
+    const u = UNITS[UNITS.length-1], mob = mode==='mobile';
+    u.mobile = mob; u.name = mob ? 'Mobile 4' : 'Stationary R';
+    u.faces.west.label = (mob ? 'M4 WEST' : 'STATIONARY R') + ' · CUBBY WALL B';
+    const wb = aisles.querySelector('[data-gap="5"]'); if(wb) wb.hidden = !mob;
+    document.querySelectorAll('#rightUnit button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.right===mode)));
+    document.getElementById('rightHint').textContent = RIGHT_HINT[mode];
+    try{ localStorage.setItem('erm-right-unit', mode); }catch(e){}
+    if(!mob && state.gap===5) state.gap = 4;
+  }
+  let rightMode = 'stationary'; try{ rightMode = localStorage.getItem('erm-right-unit') || 'stationary'; }catch(e){}
+  setRightUnit(rightMode);
+  document.querySelectorAll('#rightUnit button').forEach(b=> b.addEventListener('click',()=>{ setRightUnit(b.dataset.right); build(); openGap(state.gap); }));
   document.querySelectorAll('#views button').forEach(b=> b.addEventListener('click',()=>setView(b.dataset.view)));
   document.querySelectorAll('#sections button').forEach(b=> b.addEventListener('click',()=>{ state.sections=+b.dataset.sec; syncSecButtons(); build(); }));
   function syncLooks(){ document.querySelectorAll('#looks button').forEach(b=> b.setAttribute('aria-pressed', String((b.dataset.look==='photo')===state.photos))); }
