@@ -1005,22 +1005,39 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
     const { L, H } = dimsFor();
     // floor + rails
     let floorMat = mat(0x3a3d43, { roughness:.95 });
-    if(state.photos){ const t = photoTexRepeat('carpet', (TOTAL+260)/40, (L+320)/18); floorMat = new THREE.MeshStandardMaterial({ map:t, roughness:.95 }); }
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(TOTAL+260, L+320), floorMat);
-    floor.rotation.x = -Math.PI/2; root.add(floor);
+    // room outline from the HBI aerial plan (estimated, not scaled): left wall at the stationary unit, back wall behind the no-handle ends,
+    // ~56" walkway in front of the handles, far wall just past the old STICKS bay
+    const ROOM = { WT:5, x0: -TOTAL/2 - 2 - 5, x1: TOTAL/2 + 30, z0: -L/2 - 0.4 - 3 - 5, z1: L/2 + 56 };
+    const fw = ROOM.x1 - ROOM.x0, fd = ROOM.z1 - ROOM.z0;
+    if(state.photos){ const t = photoTexRepeat('carpet', fw/40, fd/18); floorMat = new THREE.MeshStandardMaterial({ map:t, roughness:.95 }); }
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd), floorMat);
+    floor.rotation.x = -Math.PI/2; floor.position.set((ROOM.x0+ROOM.x1)/2, 0, (ROOM.z0+ROOM.z1)/2); root.add(floor);
+    const outside = new THREE.Mesh(new THREE.PlaneGeometry(TOTAL+700, L+700), mat(0x26282c, { roughness:1 }));
+    outside.rotation.x = -Math.PI/2; outside.position.y = -0.3; root.add(outside);
     const grid = new THREE.GridHelper(Math.max(TOTAL+240, L+300), 24, 0x4a4e56, 0x42464d); grid.position.y = 0.05; if(!state.photos) root.add(grid);
     for(const z of [-L/2+8, 0, L/2-8]) box(root, TOTAL+12, 0.5, 2.2, 0x8a9099, 0, 0.3, z, { metalness:.5, roughness:.4 });
-    // room corner like the HBI plan view: wall 2" behind the stationary unit, and a wall behind the back ends of the carriages
-    { const WALL_H = 120, WT = 5, wx = -TOTAL/2 - 2 - WT/2, zb = -L/2 - 0.4 - 3 - WT/2, zf = L/2 + 70;
-      const xr = TOTAL/2 + 110;
-      const lw = zf - (zb - WT/2), lz = (zf + zb - WT/2)/2;
+    // walls: left + back are full height; front (handle side) + far right are drawn as low cut-away walls so every camera view stays open
+    { const WALL_H = 120, CUT_H = 14, WT = ROOM.WT, x0 = ROOM.x0, x1 = ROOM.x1, z0 = ROOM.z0, z1 = ROOM.z1;
+      const wx = x0 + WT/2, zb = z0 + WT/2, zf = z1 - WT/2, xr = x1 - WT/2;
+      const lw = z1 - z0, lz = (z0 + z1)/2, bw = x1 - x0, bx = (x0 + x1)/2;
+      // left wall (behind stationary unit)
       box(root, WT, WALL_H, lw, 0xd9d6cf, wx, WALL_H/2, lz, { roughness:.92 });
-      box(root, 0.8, 4.5, lw, 0x3a3b3f, wx + WT/2 + 0.4, 2.25, lz, { roughness:.6 });
-      box(root, 0.6, 1.2, lw, 0xc9c5bc, wx + WT/2 + 0.3, WALL_H - 0.6, lz, { roughness:.8 });
-      const bwid = xr - (wx - WT/2), bxc = (xr + wx - WT/2)/2;
-      box(root, bwid, WALL_H, WT, 0xd9d6cf, bxc, WALL_H/2, zb, { roughness:.92 });
-      box(root, bwid, 4.5, 0.8, 0x3a3b3f, bxc, 2.25, zb + WT/2 + 0.4, { roughness:.6 });
-      box(root, bwid, 1.2, 0.6, 0xc9c5bc, bxc, WALL_H - 0.6, zb + WT/2 + 0.3, { roughness:.8 });
+      box(root, 0.8, 4.5, lw - 2*WT, 0x3a3b3f, wx + WT/2 + 0.4, 2.25, lz, { roughness:.6 });
+      box(root, 0.6, 1.2, lw - 2*WT, 0xc9c5bc, wx + WT/2 + 0.3, WALL_H - 0.6, lz, { roughness:.8 });
+      // back wall (behind the ends without handles)
+      box(root, bw, WALL_H, WT, 0xd9d6cf, bx, WALL_H/2, zb, { roughness:.92 });
+      box(root, bw - 2*WT, 4.5, 0.8, 0x3a3b3f, bx, 2.25, zb + WT/2 + 0.4, { roughness:.6 });
+      box(root, bw - 2*WT, 1.2, 0.6, 0xc9c5bc, bx, WALL_H - 0.6, zb + WT/2 + 0.3, { roughness:.8 });
+      // cut-away walls: front (walkway side) and far right (old STICKS wall)
+      const cut = (w, d, x, z) => { box(root, w, CUT_H, d, 0xd9d6cf, x, CUT_H/2, z, { roughness:.92 }); box(root, w + 0.2, 0.6, d + 0.2, 0x8f8b84, x, CUT_H + 0.3, z, { roughness:.7 }); };
+      cut(bw, WT, bx, zf);
+      cut(WT, lw - 2*WT, xr, lz);
+      // walkway marker in front of the handles
+      const ww = z1 - WT - (L/2 + 6);
+      const walk = new THREE.Mesh(new THREE.PlaneGeometry(TOTAL - 2, 1.2), mat(0xe8c547, { roughness:.6 }));
+      walk.rotation.x = -Math.PI/2; walk.position.set(0, 0.08, L/2 + 6); root.add(walk);
+      const lab = (t, x, z) => { const sp = labelSprite(t); sp.position.set(x, 20, z); root.add(sp); labels.push(sp); };
+      lab(`Walkway ≈ ${Math.round(ww)}" (est.)`, 0, L/2 + 6 + ww/2);
     }
 
     UNITS.forEach((u, i) => {
