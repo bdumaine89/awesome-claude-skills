@@ -220,6 +220,50 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
     const t = loader.load(PHOTOS[key]); t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return photoCache[key] = t;
   }
+  // Player cubby photo laid out at true scale for a wider opening: the mockup photo (501x353) is cut into its three stacks
+  // (helmet boxes | gloves | skate boxes), each kept at natural proportions, and spread across the opening. The gaps are
+  // filled with the photo's own back wall, so nothing is stretched.
+  function cubbyPhotoTex(key, wIn, hIn){
+    const ck = 'cub' + key + '_' + wIn.toFixed(1) + 'x' + hIn.toFixed(1); if(photoCache[ck]) return photoCache[ck];
+    const SW = 501, SH = 353, ppi = SH / hIn, W = Math.max(SW, Math.round(wIn * ppi));
+    const c = document.createElement('canvas'); c.width = W; c.height = SH;
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const img = new Image();
+    img.onload = () => {
+      const x = c.getContext('2d');
+      // back wall + top beam from the empty column above the gloves, then wall tone down to the shelf
+      x.drawImage(img, 248, 0, 8, 186, 0, 0, W, 186);
+      x.drawImage(img, 248, 180, 8, 6, 0, 186, W, SH - 186);
+      // shading at the bottom so the 3D shelf meets it naturally
+      const g = x.createLinearGradient(0, SH - 70, 0, SH); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.22)');
+      x.fillStyle = g; x.fillRect(0, SH - 70, W, 70);
+      // each stack is masked with a wide soft edge over the empty wall above it and a tight edge where the gear is,
+      // so the photo's shadowed wall blends into the fill instead of leaving a seam
+      const strip = (sx, sw, dx, fL, fR, wallRows) => {
+        const tc = document.createElement('canvas'); tc.width = sw; tc.height = SH; const tx = tc.getContext('2d');
+        tx.drawImage(img, sx, 0, sw, SH, 0, 0, sw, SH);
+        const mc = document.createElement('canvas'); mc.width = sw; mc.height = SH; const mx = mc.getContext('2d');
+        const band = (y0, y1, wide) => {
+          if(y1 <= y0) return;
+          const m = mx.createLinearGradient(0, 0, sw, 0), e = Math.min(.45, wide/sw);
+          m.addColorStop(0, fL ? 'rgba(0,0,0,0)' : '#000'); m.addColorStop(e, '#000');
+          m.addColorStop(1 - e, '#000'); m.addColorStop(1, fR ? 'rgba(0,0,0,0)' : '#000');
+          mx.fillStyle = m; mx.fillRect(0, y0, sw, y1 - y0);
+        };
+        band(0, wallRows, 42); band(wallRows, SH, 4);
+        tx.globalCompositeOperation = 'destination-in'; tx.drawImage(mc, 0, 0);
+        x.drawImage(tc, dx, 0);
+      };
+      const hw = 176, gx = 176, gw = 128, sx = 302, sw = SW - sx;
+      const free = W - hw - gw - sw, gap = free / 2;
+      strip(0, hw, 0, false, true, 0);                   // helmet boxes, against the left wall (full height)
+      strip(gx, gw, hw + gap, true, true, 188);          // gloves, centred in the space between
+      strip(sx, sw, W - sw, true, false, 118);           // skate boxes, against the right wall
+      t.needsUpdate = true;
+    };
+    img.src = PHOTOS[key];
+    return photoCache[ck] = t;
+  }
   function photoTexRepeat(key, rx, ry){
     const t = loader.load(PHOTOS[key]); t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t;
@@ -858,7 +902,7 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
       box(f, cw, 3.5, 0.3, 0x15171b, x0+cw/2, fl+ch-1.75, 0.0);
       if(!isPlayer){ box(f, cw, ch-3.5, 0.3, 0x3a3f48, x0+cw/2, fl+(ch-3.5)/2, -FACE_D+0.4); continue; }
       if(state.photos && PHOTOS[num]){
-        const ph = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch-3.5), new THREE.MeshBasicMaterial({ map:photoTex(String(num)) }));
+        const ph = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch-3.5), new THREE.MeshBasicMaterial({ map:cubbyPhotoTex(String(num), cw, ch-3.5) }));
         ph.position.set(x0+cw/2, fl+(ch-3.5)/2, -2.5); f.add(ph);
         box(f, cw, ch-3.5, 0.3, 0xd6d8db, x0+cw/2, fl+(ch-3.5)/2, -FACE_D+0.4); continue;
       }
