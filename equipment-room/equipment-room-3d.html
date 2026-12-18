@@ -1030,13 +1030,25 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
       const wx = ROOM.x0 + WT/2, xrw = ROOM.xr - WT/2, zb = ROOM.z0 + WT/2;
       // back wall
       full(ROOM.xr - ROOM.x0, WT, (ROOM.x0+ROOM.xr)/2, zb, 'z');
-      // left wall with the jersey-room door (36") starting ~45" past the handle ends
-      const d0 = L/2 + 45, d1 = d0 + 36;
+      // left wall with the jersey-room door, as on the blueprint: ~38" opening starting ~20" past the handle ends,
+      // hinged on the corner-column side, swinging 90 degrees into the jersey room
+      const d0 = L/2 + 20, d1 = L/2 + 58;
       full(WT, d0 - ROOM.z0, wx, (ROOM.z0 + d0)/2, 'x');
       full(WT, ROOM.zFL - d1, wx, (d1 + ROOM.zFL)/2, 'x');
       box(root, WT, WALL_H - 84, 36, wallC, wx, 84 + (WALL_H-84)/2, (d0+d1)/2, { roughness:.92 });
-      const leaf = box(root, 1.8, 82, 36, 0x8a6a4a, 0, 41, 0, { roughness:.7 });
-      leaf.geometry.translate(0, 0, 18); leaf.position.set(wx + WT/2 + 1, 41, d0); leaf.rotation.y = -Math.PI*0.42;
+      { const DW = d1 - d0, hx = wx - WT/2, frameC = 0x6b6f76;
+        // hollow-metal frame: jambs + head, both faces
+        for(const z of [d0 + 0.75, d1 - 0.75]) box(root, WT + 1.2, 84, 1.5, frameC, wx, 42, z, { metalness:.4, roughness:.45 });
+        box(root, WT + 1.2, 2, DW, frameC, wx, 83, (d0 + d1)/2, { metalness:.4, roughness:.45 });
+        // door leaf, hinged at the column end, open 90 degrees into the jersey room
+        const hinge = new THREE.Group(); hinge.position.set(hx - 0.9, 0, d1 - 1.5); hinge.rotation.y = Math.PI/2; root.add(hinge);
+        box(hinge, 1.8, 82, DW - 3, 0x8a6a4a, 0, 41.5, -(DW - 3)/2, { roughness:.65 });
+        box(hinge, 4.5, 1.2, 1.2, 0xb8bcc2, 0, 38, -(DW - 3) + 3.5, { metalness:.8, roughness:.3 });
+        // swing arc on the floor, like the blueprint symbol
+        const arc = new THREE.Mesh(new THREE.RingGeometry(DW - 3.6, DW - 3, 40, 1, Math.PI/2, Math.PI/2), new THREE.MeshBasicMaterial({ color:0xcfd3d8, side:THREE.DoubleSide }));
+        arc.rotation.x = -Math.PI/2; arc.position.set(hx - 0.9, 0.12, d1 - 1.5); root.add(arc);
+        const sp = labelSprite('Door to jersey room'); sp.position.set(hx - 30, 96, (d0 + d1)/2); root.add(sp); labels.push(sp);
+      }
       // column at the left/front corner
       box(root, 28, WALL_H, 28, 0xcfccc4, ROOM.x0 + 14, WALL_H/2, ROOM.zFL - 6, { roughness:.9 });
       // right wall, stopping short of the front wall (opening to the corridor)
