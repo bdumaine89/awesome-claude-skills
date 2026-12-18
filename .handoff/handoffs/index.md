@@ -1,0 +1,1 @@
+2026-12-18T21:06:49.358Z | equipment room, spacesaver, three.js model, hbi ffe04, bom, flames, cubbies, room walls | Goal: interactive Three.js 3D model of Calgary Flames new-arena Spacesaver mobile-shelving equipment room + Excel BOM, f | 2026-12-18/handoff-2026-12-18T21-06-49-358Z.md
