@@ -1,4 +1,5 @@
 
 # Obviously~
 .claude/
-CLAUDE.md.handoff/.injected
+CLAUDE.md
+.handoff/.injected
