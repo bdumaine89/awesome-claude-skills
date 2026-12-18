@@ -255,9 +255,23 @@ const PHOTOS = {"7": "data:image/webp;base64,UklGRm6kAABXRUJQVlA4IGKkAABw1QGdASr
         x.drawImage(tc, dx, 0);
       };
       const hw = 176, gx = 176, gw = 128, sx = 302, sw = SW - sx;
-      const free = W - hw - gw - sw, gap = free / 2;
+      // a full cubby: helmet stack | two glove stacks | skate stack. The second glove stack goes in only if it fits.
+      const two = W - hw - 2*gw - sw >= 0, nG = two ? 2 : 1, gap = (W - hw - nG*gw - sw) / (nG + 1);
       strip(0, hw, 0, false, true, 0);                   // helmet boxes, against the left wall (full height)
-      strip(gx, gw, hw + gap, true, true, 188);          // gloves, centred in the space between
+      for(let k=0;k<nG;k++){
+        const dx = hw + gap*(k+1) + gw*k;
+        strip(gx, gw, dx, true, true, 188);                                   // glove stack, 3 pairs high
+        // a second layer of 3 pairs sitting on top (just the gloves, soft top edge)
+        const top = 192, bh = SH - top, oc = document.createElement('canvas'); oc.width = gw; oc.height = bh; const ox = oc.getContext('2d');
+        ox.drawImage(img, gx, top, gw, bh, 0, 0, gw, bh);
+        const mc = document.createElement('canvas'); mc.width = gw; mc.height = bh; const mx = mc.getContext('2d');
+        const mh = mx.createLinearGradient(0, 0, gw, 0); mh.addColorStop(0,'rgba(0,0,0,0)'); mh.addColorStop(.05,'#000'); mh.addColorStop(.95,'#000'); mh.addColorStop(1,'rgba(0,0,0,0)');
+        mx.fillStyle = mh; mx.fillRect(0, 0, gw, bh);
+        mx.globalCompositeOperation = 'destination-in'; const mv = mx.createLinearGradient(0, 0, 0, bh); mv.addColorStop(0,'rgba(0,0,0,0)'); mv.addColorStop(.06,'#000'); mv.addColorStop(.9,'#000'); mv.addColorStop(1,'rgba(0,0,0,0)');
+        mx.fillStyle = mv; mx.fillRect(0, 0, gw, bh);
+        ox.globalCompositeOperation = 'destination-in'; ox.drawImage(mc, 0, 0);
+        x.drawImage(oc, dx, top - bh + 14);
+      }
       strip(sx, sw, W - sw, true, false, 118);           // skate boxes, against the right wall
       t.needsUpdate = true;
     };
